@@ -6,6 +6,9 @@ A two-oscillator subharmonic voice for Ableton Move, as a
 **Status: working.** Builds for the Move, installs from the module tarball, and
 plays on hardware.
 
+**The manual: [PDF](docs/DubStarMooniCon-manual.pdf)** — what it is, the tap
+ratios, the envelope, and five minutes to get started.
+
 ---
 
 ## What it is
@@ -94,6 +97,8 @@ src/host_sim.c                  off-device contract test
 module.json                     the manifest
 vendor/schwung/plugin_api_v1.h  Schwung's header, vendored
 scripts/{build,install,test}.sh build, deploy, verify
+docs/DubStarMooniCon-manual.pdf the manual
+tools/build_manual.py           rebuilds the manual
 ```
 
 ## Build and test
