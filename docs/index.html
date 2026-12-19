@@ -71,9 +71,9 @@
   .spec dt { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); min-width: 132px; }
   .spec dd { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--ink); }
 
-  .ratios { padding: 80px 0; background: var(--stone); }
-  .ratios h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 4.4vw, 40px); margin: 0 0 10px; color: #f2f0e4; }
-  .ratios .lede { color: var(--grey); max-width: 62ch; margin-bottom: 34px; }
+  .chart { padding: 80px 0; background: var(--stone); }
+  .chart h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 4.4vw, 40px); margin: 0 0 10px; color: #f2f0e4; }
+  .chart .lede { color: var(--grey); max-width: 62ch; margin-bottom: 34px; }
   table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
   caption { text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); padding: 30px 0 12px; }
   th, td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
@@ -91,7 +91,6 @@
   .btn:hover { background: var(--gold); border-color: var(--gold); color: var(--void); }
 
   footer { padding: 56px 0 76px; border-top: 1px solid var(--rule); color: var(--grey); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; }
-  footer .banner { width: 100%; height: auto; border: 1px solid var(--rule); margin-bottom: 34px; }
   footer .row { display: flex; flex-wrap: wrap; gap: 12px 30px; justify-content: space-between; }
   a { color: inherit; }
 </style>
@@ -116,7 +115,7 @@
   <a href="#voice"><img src="img/icons.png" alt=""><span>I · The voice</span></a>
   <a href="#ratios"><img src="img/stele.png" alt=""><span>II · Ratios</span></a>
   <a href="#taps"><img src="img/icon-panel.png" alt=""><span>III · The taps</span></a>
-  <a href="#data"><img src="img/collage.png" alt=""><span>IV · Data</span></a>
+  <a href="#data"><img src="img/icons.png" alt=""><span>IV · Data</span></a>
 </nav>
 
 <div class="wrap">
@@ -153,7 +152,7 @@
     </div>
   </section>
 
-  <section class="ratios" id="ratios">
+  <section class="chart" id="ratios">
     <div class="wrap">
       <h2>The ratio table</h2>
       <p class="lede">Subharmonic taps use 3-limit ratios only. Every division stays in tune with the core and with the other tap, because every division is built from 2s and 3s &mdash; and nothing else is admitted.</p>
@@ -181,7 +180,7 @@
         <figcaption><b>Plate II</b> The panel and its marks<span class="n">fig. 2</span></figcaption>
       </figure>
       <div>
-        <p>Five pages, and the instrument is played from the root page rather than a menu. The filter's attack and decay start at zero, so the filter is still until you raise Env Amount and let the cutoff move with each note.</p>
+        <p>Five pages, and the instrument is played from the root page rather than a menu. The filter&rsquo;s attack and decay start at zero, so the filter is still until you raise Env Amount and let the cutoff move with each note.</p>
         <table>
           <caption>Five pages</caption>
           <tr><th>Page</th><th>Knobs</th></tr>
@@ -195,53 +194,57 @@
     </div>
   </section>
 
-  <section class="ratios" id="data" style="background:var(--slate)">
+  <section class="chart" id="data" style="background:var(--slate)">
     <div class="wrap">
       <h2>Specification</h2>
       <p class="lede">Twenty-eight parameters. Every pitch control is a stepped selector behind an enum, with no Hz anywhere in the interface.</p>
       <table>
         <caption>Deck A &mdash; oscillators</caption>
-        <tr><th>Key</th><th>Control</th><th>Range</th></tr>
-        <tr><td class="k">wave1 / wave2</td><td class="v">VCO Wave</td><td class="v">stepped selector</td></tr>
-        <tr><td class="k">oct1 / oct2</td><td class="v">VCO Octave</td><td class="v">stepped selector</td></tr>
-        <tr><td class="k">div1a / div1b</td><td class="v">VCO 1 Sub 1 / Sub 2</td><td class="v">3-limit ratios</td></tr>
-        <tr><td class="k">div2a / div2b</td><td class="v">VCO 2 Sub 1 / Sub 2</td><td class="v">3-limit ratios</td></tr>
-        <tr><td class="k">lvl1_osc &hellip; lvl2_sub2</td><td class="v">Six levels</td><td class="v">0 &hellip; 1</td></tr>
+        <tr><th>Control</th><th>What it is</th><th>Range</th></tr>
+        <tr><td class="k">VCO Wave</td><td class="v">waveform per oscillator</td><td class="v">stepped selector</td></tr>
+        <tr><td class="k">VCO Octave</td><td class="v">octave per oscillator</td><td class="v">stepped selector</td></tr>
+        <tr><td class="k">Sub 1 / Sub 2 Freq</td><td class="v">the two divider taps, per oscillator</td><td class="v">3-limit ratios</td></tr>
+        <tr><td class="k">Six levels</td><td class="v">VCO and tap levels</td><td class="v">0 &hellip; 1</td></tr>
       </table>
       <table>
         <caption>Deck B &mdash; filter, contour and output</caption>
-        <tr><th>Key</th><th>Control</th><th>Range</th></tr>
-        <tr><td class="k">cutoff</td><td class="v">Cutoff</td><td class="v">0 &hellip; 1</td></tr>
-        <tr><td class="k">resonance</td><td class="v">Resonance</td><td class="v">0 &hellip; 1</td></tr>
-        <tr><td class="k">filt_mode</td><td class="v">Filter Mode</td><td class="v">stepped selector</td></tr>
-        <tr><td class="k">filt_env</td><td class="v">Env Amount</td><td class="v">0 &hellip; 1</td></tr>
-        <tr><td class="k">env_attack &hellip; env_release</td><td class="v">ADSR</td><td class="v">0 &hellip; 1 each</td></tr>
-        <tr><td class="k">volume</td><td class="v">Volume</td><td class="v">0 &hellip; 1</td></tr>
+        <tr><th>Control</th><th>What it is</th><th>Range</th></tr>
+        <tr><td class="k">Cutoff</td><td class="v">resonant state-variable filter</td><td class="v">0 &hellip; 1</td></tr>
+        <tr><td class="k">Resonance</td><td class="v">the filter&rsquo;s Q</td><td class="v">0 &hellip; 1</td></tr>
+        <tr><td class="k">Mode</td><td class="v">filter response</td><td class="v">stepped selector</td></tr>
+        <tr><td class="k">Env Amount</td><td class="v">how far the contour travels</td><td class="v">0 &hellip; 1</td></tr>
+        <tr><td class="k">Attack / Decay</td><td class="v">per-voice ADSR</td><td class="v">0 &hellip; 1</td></tr>
+        <tr><td class="k">Volume</td><td class="v">output level</td><td class="v">0 &hellip; 1</td></tr>
       </table>
     </div>
   </section>
 
-  <section class="manual" id="rigging">
-    <div class="wrap">
-      <h2>Rigging</h2>
-      <p>The tarball's top level is <span style="font-family:var(--mono)">dubstarmoonicon/</span>. Extract it into the folder <b>above</b> the module folder. A hierarchy declared in <span style="font-family:var(--mono)">module.json</span> is ignored for a sound generator &mdash; the plugin is the only source.</p>
-      <div class="cta">
-        <a class="btn" href="DubStarMooniCon-manual.pdf">The manual</a>
-        <a class="btn ghost" href="https://github.com/elliotmross-max/dubstarmoonicon">Source</a>
+  <div class="wrap">
+    <section class="chart" id="rigging" style="background:transparent">
+      <div class="wrap" style="padding:0">
+        <h2>Rigging</h2>
+        <p class="lede">The tarball&rsquo;s top level is <b>dubstarmoonicon/</b>, and it carries the binary, the manifest, the help file and the licence. Extract it into the folder <i>above</i> the module folder, not into the module folder itself.</p>
+        <table>
+          <caption>Install</caption>
+          <tr><th>Step</th><th>Command</th></tr>
+          <tr><td class="k">copy</td><td class="v">scp dubstarmoonicon-module.tar.gz ableton@move.local:/data/UserData/</td></tr>
+          <tr><td class="k">extract</td><td class="v">tar -xzf &hellip; -C /data/UserData/schwung/modules/sound_generators/</td></tr>
+          <tr><td class="k">then</td><td class="v">reboot, and add DubStarMooniCon to a Signal Chain slot</td></tr>
+        </table>
       </div>
+    </section>
+  </div>
+
+  <section class="manual">
+    <h2>The manual</h2>
+    <p>Every control, the ratio table, and the five pages &mdash; in one document.</p>
+    <div class="cta">
+      <a class="btn" href="DubStarMooniCon-manual.pdf">Read the manual</a>
+      <a class="btn ghost" href="https://github.com/elliotmross-max/dubstarmoonicon/releases/latest">Latest release</a>
     </div>
   </section>
 </div>
 
-<footer>
-  <div class="wrap">
-    <img class="banner" src="img/collage.png" alt="Moongriffin — cosmic Egypt and Jamaica.">
-    <div class="row">
-      <span>Moongriffin &nbsp;·&nbsp; Instrument No. 4 &nbsp;·&nbsp; DubStarMooniCon v1.1.6</span>
-      <span>MIT &nbsp;·&nbsp; Schwung sound generator for Ableton Move</span>
-    </div>
-  </div>
-</footer>
-
+<footer><div class="wrap row"><span>DubStarMooniCon · subharmonic voice</span><span>Moongriffin · DSM · v1.1.6</span></div></footer>
 </body>
 </html>
