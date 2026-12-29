@@ -47,7 +47,7 @@ static const char *SUBORG_CHAIN_PARAMS =
   "{\"key\":\"env_sustain\",\"name\":\"Sustain\",\"type\":\"float\",\"min\":0,\"max\":1,\"step\":0.01,\"default\":0.70},"
   "{\"key\":\"env_release\",\"name\":\"Release\",\"type\":\"enum\",\"options\":[\"5 ms\",\"20 ms\",\"80 ms\",\"300 ms\",\"1 s\",\"2 s\",\"4 s\"],\"default\":3},"
   /* --- filter ------------------------------------------------------------ */
-  "{\"key\":\"cutoff\",\"name\":\"Cutoff\",\"type\":\"float\",\"min\":0,\"max\":1,\"step\":0.01,\"default\":0.75},"
+  "{\"key\":\"cutoff\",\"name\":\"Cutoff\",\"type\":\"float\",\"min\":0,\"max\":1,\"step\":0.01,\"default\":0.85},"
   "{\"key\":\"resonance\",\"name\":\"Resonance\",\"type\":\"float\",\"min\":0,\"max\":1,\"step\":0.01,\"default\":0.25},"
   "{\"key\":\"filt_mode\",\"name\":\"Filter Mode\",\"type\":\"enum\",\"options\":[\"Lowpass\",\"Bandpass\",\"Highpass\"],\"default\":0},"
   "{\"key\":\"filt_env\",\"name\":\"Env Amount\",\"type\":\"enum\",\"options\":[\"Off\",\"25%\",\"50%\",\"75%\",\"100%\"],\"default\":0},"
