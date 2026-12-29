@@ -1,85 +1,53 @@
 {
-  "modes": null,
-  "levels": {
-    "root": {
-      "label": "DubStarMooniCon",
-      "knobs": ["cutoff","resonance","lvl1_osc","lvl1_sub1","lvl1_sub2","lvl2_osc","env_sustain","volume"],
-      "params": [
-        {"key":"cutoff","name":"Cutoff","label":"Cutoff","type":"float","min":0,"max":1,"step":0.01,"default":0.75},
-        {"key":"resonance","name":"Resonance","label":"Resonance","type":"float","min":0,"max":1,"step":0.01,"default":0.25},
-        {"key":"lvl1_osc","name":"VCO 1 Level","label":"VCO 1","type":"float","min":0,"max":1,"step":0.01,"default":0.7},
-        {"key":"lvl1_sub1","name":"VCO 1 Sub 1 Level","label":"Sub 1","type":"float","min":0,"max":1,"step":0.01,"default":0},
-        {"key":"lvl1_sub2","name":"VCO 1 Sub 2 Level","label":"Sub 2","type":"float","min":0,"max":1,"step":0.01,"default":0},
-        {"key":"lvl2_osc","name":"VCO 2 Level","label":"VCO 2","type":"float","min":0,"max":1,"step":0.01,"default":0.7},
-        {"key":"env_sustain","name":"Sustain","label":"Sustain","type":"float","min":0,"max":1,"step":0.01,"default":0.7},
-        {"key":"volume","name":"Volume","label":"Volume","type":"float","min":0,"max":1,"step":0.01,"default":0.8}
-      ]
-    },
-    "osc1": {
-      "label": "Osc 1",
-      "knobs": ["wave1","div1a","div1b","oct1","lvl1_osc","lvl1_sub1","lvl1_sub2"],
-      "params": [
-        {"key":"wave1","name":"VCO 1 Wave","label":"Wave","type":"enum","options":["Pulse","Pulse 25","Saw","Triangle","Sine"],"default":0},
-        {"key":"div1a","name":"VCO 1 Sub 1","label":"Sub 1 Ratio","type":"enum","options":["1:1 Uni","1:2 Octave","1:3 Fifth","1:4 2 Octave","1:6 5th+Oct","1:8 3 Octave","1:9 2 Fifths","1:12 5th+2 Oct"],"default":2},
-        {"key":"div1b","name":"VCO 1 Sub 2","label":"Sub 2 Ratio","type":"enum","options":["1:1 Uni","1:2 Octave","1:3 Fifth","1:4 2 Octave","1:6 5th+Oct","1:8 3 Octave","1:9 2 Fifths","1:12 5th+2 Oct"],"default":0},
-        {"key":"oct1","name":"VCO 1 Octave","label":"Octave","type":"enum","options":["-2 Octave","-1 Octave","Unison","+1 Octave","+2 Octave"],"default":2},
-        {"key":"lvl1_osc","name":"VCO 1 Level","label":"VCO 1 Level","type":"float","min":0,"max":1,"step":0.01,"default":0.7},
-        {"key":"lvl1_sub1","name":"VCO 1 Sub 1 Level","label":"Sub 1 Level","type":"float","min":0,"max":1,"step":0.01,"default":0},
-        {"key":"lvl1_sub2","name":"VCO 1 Sub 2 Level","label":"Sub 2 Level","type":"float","min":0,"max":1,"step":0.01,"default":0}
-      ]
-    },
-    "osc2": {
-      "label": "Osc 2",
-      "knobs": ["wave2","div2a","div2b","oct2","lvl2_osc","lvl2_sub1","lvl2_sub2"],
-      "params": [
-        {"key":"wave2","name":"VCO 2 Wave","label":"Wave","type":"enum","options":["Pulse","Pulse 25","Saw","Triangle","Sine"],"default":0},
-        {"key":"div2a","name":"VCO 2 Sub 1","label":"Sub 1 Ratio","type":"enum","options":["1:1 Uni","1:2 Octave","1:3 Fifth","1:4 2 Octave","1:6 5th+Oct","1:8 3 Octave","1:9 2 Fifths","1:12 5th+2 Oct"],"default":2},
-        {"key":"div2b","name":"VCO 2 Sub 2","label":"Sub 2 Ratio","type":"enum","options":["1:1 Uni","1:2 Octave","1:3 Fifth","1:4 2 Octave","1:6 5th+Oct","1:8 3 Octave","1:9 2 Fifths","1:12 5th+2 Oct"],"default":0},
-        {"key":"oct2","name":"VCO 2 Octave","label":"Octave","type":"enum","options":["-2 Octave","-1 Octave","Unison","+1 Octave","+2 Octave"],"default":2},
-        {"key":"lvl2_osc","name":"VCO 2 Level","label":"VCO 2 Level","type":"float","min":0,"max":1,"step":0.01,"default":0.7},
-        {"key":"lvl2_sub1","name":"VCO 2 Sub 1 Level","label":"Sub 1 Level","type":"float","min":0,"max":1,"step":0.01,"default":0},
-        {"key":"lvl2_sub2","name":"VCO 2 Sub 2 Level","label":"Sub 2 Level","type":"float","min":0,"max":1,"step":0.01,"default":0}
-      ]
-    },
-    "env": {
-      "label": "Envelope",
-      "params": [
-        {"key":"env_attack","name":"Attack","label":"Attack","type":"enum","options":["1 ms","5 ms","20 ms","80 ms","300 ms","1 s","3 s"],"default":2},
-        {"key":"env_decay","name":"Decay","label":"Decay","type":"enum","options":["5 ms","20 ms","80 ms","300 ms","1 s","2 s","4 s"],"default":3},
-        {"key":"env_sustain","name":"Sustain","label":"Sustain","type":"float","min":0,"max":1,"step":0.01,"default":0.7},
-        {"key":"env_release","name":"Release","label":"Release","type":"enum","options":["5 ms","20 ms","80 ms","300 ms","1 s","2 s","4 s"],"default":3},
-        {"key":"env_level","name":"Env Level","label":"Level","type":"float","min":0,"max":1,"readonly":true},
-        {"key":"env_stage","name":"Env Stage","label":"Stage","type":"enum","options":["Idle","Attack","Decay","Sustain","Release"],"readonly":true}
-      ]
-    },
-    "filter": {
-      "label": "Filter",
-      "knobs": ["cutoff","resonance","filt_mode","filt_env","env_attack","env_decay","env_sustain","env_release"],
-      "params": [
-        {"key":"cutoff","name":"Cutoff","label":"Cutoff","type":"float","min":0,"max":1,"step":0.01,"default":0.75},
-        {"key":"resonance","name":"Resonance","label":"Resonance","type":"float","min":0,"max":1,"step":0.01,"default":0.25},
-        {"key":"filt_mode","name":"Filter Mode","label":"Mode","type":"enum","options":["Lowpass","Bandpass","Highpass"],"default":0},
-        {"key":"filt_env","name":"Env Amount","label":"Env Amount","type":"enum","options":["Off","25%","50%","75%","100%"],"default":0},
-        {"key":"env_attack","name":"Attack","label":"Attack","type":"enum","options":["1 ms","5 ms","20 ms","80 ms","300 ms","1 s","3 s"],"default":2},
-        {"key":"env_decay","name":"Decay","label":"Decay","type":"enum","options":["5 ms","20 ms","80 ms","300 ms","1 s","2 s","4 s"],"default":3},
-        {"key":"env_sustain","name":"Sustain","label":"Sustain","type":"float","min":0,"max":1,"step":0.01,"default":0.7},
-        {"key":"env_release","name":"Release","label":"Release","type":"enum","options":["5 ms","20 ms","80 ms","300 ms","1 s","2 s","4 s"],"default":3}
-      ]
-    },
-    "tune": {
-      "label": "Tune",
-      "knobs": ["oct1","oct2","volume","cutoff"],
-      "params": [
-        {"key":"oct1","name":"VCO 1 Octave","label":"VCO 1 Octave","type":"enum","options":["-2 Octave","-1 Octave","Unison","+1 Octave","+2 Octave"],"default":2},
-        {"key":"oct2","name":"VCO 2 Octave","label":"VCO 2 Octave","type":"enum","options":["-2 Octave","-1 Octave","Unison","+1 Octave","+2 Octave"],"default":2},
-        {"key":"pressure","name":"Pressure","label":"Pressure","type":"float","min":0,"max":1,"readonly":true},
-        {"key":"volume","name":"Volume","label":"Volume","type":"float","min":0,"max":1,"step":0.01,"default":0.8}
-      ]
-    }
-  },
-  "title": "DubStarMooniCon",
-  "enumEncoding": "name",
-  "readEncoding": "auto",
-  "readOnly": ["ready","voices","env_stage","env_level","pressure"],
-  "theme": "vibe"
+  "id": "dubstarmoonicon",
+  "title": "DUBSTARMOONICON",
+  "badge": "DSM",
+  "maker": "Moongriffin",
+  "accent": "#4ecfa2",
+  "enumWrite": "index",
+  "short": {"wave1": "WAVE", "wave2": "WAVE", "oct1": "OCTAVE", "oct2": "OCTAVE", "div1a": "RATIO 1", "div1b": "RATIO 2", "div2a": "RATIO 1", "div2b": "RATIO 2", "lvl1_osc": "VCO 1", "lvl1_sub1": "SUB 1", "lvl1_sub2": "SUB 2", "lvl2_osc": "VCO 2", "lvl2_sub1": "SUB 1", "lvl2_sub2": "SUB 2", "env_attack": "ATTACK", "env_decay": "DECAY", "env_sustain": "SUSTAIN", "env_release": "RELEASE", "cutoff": "CUTOFF", "resonance": "RESO", "filt_mode": "MODE", "filt_env": "ENV AMT", "volume": "VOLUME"},
+  "names": {"div1a": "VCO 1 Sub 1 Ratio", "div1b": "VCO 1 Sub 2 Ratio", "div2a": "VCO 2 Sub 1 Ratio", "div2b": "VCO 2 Sub 2 Ratio"},
+  "pages": [
+    {"key": "main", "label": "MAIN", "sub": [
+      {"title": "MAIN", "graphic": "pitchmap", "cells": ["cutoff", "resonance", "lvl1_osc", "lvl1_sub1", "lvl1_sub2", "lvl2_osc", "env_sustain", "volume"]}
+    ]},
+    {"key": "osc", "label": "OSC", "sub": [
+      {"title": "OSC 1", "graphic": "osc1", "cells": ["wave1", "div1a", "div1b", "oct1", "lvl1_osc", "lvl1_sub1", "lvl1_sub2", null]},
+      {"title": "OSC 2", "graphic": "osc2", "cells": ["wave2", "div2a", "div2b", "oct2", "lvl2_osc", "lvl2_sub1", "lvl2_sub2", null]}
+    ]},
+    {"key": "mix", "label": "MIX", "sub": [
+      {"title": "MIX", "graphic": "mixer", "cells": ["lvl1_osc", "lvl1_sub1", "lvl1_sub2", "volume", "lvl2_osc", "lvl2_sub1", "lvl2_sub2", null]}
+    ]},
+    {"key": "amp", "label": "AMP", "sub": [
+      {"title": "AMP", "graphic": "ampenv", "cells": ["env_attack", "env_decay", "env_sustain", "env_release", "volume", null, null, null]}
+    ]},
+    {"key": "fltr", "label": "FLTR", "sub": [
+      {"title": "FILTER", "graphic": "filter", "cells": ["cutoff", "resonance", "filt_mode", "filt_env", "env_attack", "env_decay", "env_sustain", "env_release"]}
+    ]}
+  ],
+  "params": [
+    {"key": "wave1", "name": "VCO 1 Wave", "type": "enum", "default": 0, "options": ["Pulse", "Pulse 25", "Saw", "Triangle", "Sine"]},
+    {"key": "wave2", "name": "VCO 2 Wave", "type": "enum", "default": 0, "options": ["Pulse", "Pulse 25", "Saw", "Triangle", "Sine"]},
+    {"key": "oct1", "name": "VCO 1 Octave", "type": "enum", "default": 2, "options": ["-2 Octave", "-1 Octave", "Unison", "+1 Octave", "+2 Octave"]},
+    {"key": "oct2", "name": "VCO 2 Octave", "type": "enum", "default": 2, "options": ["-2 Octave", "-1 Octave", "Unison", "+1 Octave", "+2 Octave"]},
+    {"key": "div1a", "name": "VCO 1 Sub 1", "type": "enum", "default": 2, "options": ["1:1 Uni", "1:2 Octave", "1:3 Fifth", "1:4 2 Octave", "1:6 5th+Oct", "1:8 3 Octave", "1:9 2 Fifths", "1:12 5th+2 Oct"]},
+    {"key": "div1b", "name": "VCO 1 Sub 2", "type": "enum", "default": 0, "options": ["1:1 Uni", "1:2 Octave", "1:3 Fifth", "1:4 2 Octave", "1:6 5th+Oct", "1:8 3 Octave", "1:9 2 Fifths", "1:12 5th+2 Oct"]},
+    {"key": "div2a", "name": "VCO 2 Sub 1", "type": "enum", "default": 2, "options": ["1:1 Uni", "1:2 Octave", "1:3 Fifth", "1:4 2 Octave", "1:6 5th+Oct", "1:8 3 Octave", "1:9 2 Fifths", "1:12 5th+2 Oct"]},
+    {"key": "div2b", "name": "VCO 2 Sub 2", "type": "enum", "default": 0, "options": ["1:1 Uni", "1:2 Octave", "1:3 Fifth", "1:4 2 Octave", "1:6 5th+Oct", "1:8 3 Octave", "1:9 2 Fifths", "1:12 5th+2 Oct"]},
+    {"key": "lvl1_osc", "name": "VCO 1 Level", "type": "float", "min": 0, "max": 1, "default": 0.7},
+    {"key": "lvl1_sub1", "name": "VCO 1 Sub 1 Level", "type": "float", "min": 0, "max": 1, "default": 0},
+    {"key": "lvl1_sub2", "name": "VCO 1 Sub 2 Level", "type": "float", "min": 0, "max": 1, "default": 0},
+    {"key": "lvl2_osc", "name": "VCO 2 Level", "type": "float", "min": 0, "max": 1, "default": 0.7},
+    {"key": "lvl2_sub1", "name": "VCO 2 Sub 1 Level", "type": "float", "min": 0, "max": 1, "default": 0},
+    {"key": "lvl2_sub2", "name": "VCO 2 Sub 2 Level", "type": "float", "min": 0, "max": 1, "default": 0},
+    {"key": "env_attack", "name": "Attack", "type": "enum", "default": 2, "options": ["1 ms", "5 ms", "20 ms", "80 ms", "300 ms", "1 s", "3 s"]},
+    {"key": "env_decay", "name": "Decay", "type": "enum", "default": 3, "options": ["5 ms", "20 ms", "80 ms", "300 ms", "1 s", "2 s", "4 s"]},
+    {"key": "env_sustain", "name": "Sustain", "type": "float", "min": 0, "max": 1, "default": 0.7},
+    {"key": "env_release", "name": "Release", "type": "enum", "default": 3, "options": ["5 ms", "20 ms", "80 ms", "300 ms", "1 s", "2 s", "4 s"]},
+    {"key": "cutoff", "name": "Cutoff", "type": "float", "min": 0, "max": 1, "default": 0.85},
+    {"key": "resonance", "name": "Resonance", "type": "float", "min": 0, "max": 1, "default": 0.25},
+    {"key": "filt_mode", "name": "Filter Mode", "type": "enum", "default": 0, "options": ["Lowpass", "Bandpass", "Highpass"]},
+    {"key": "filt_env", "name": "Env Amount", "type": "enum", "default": 0, "options": ["Off", "25%", "50%", "75%", "100%"]},
+    {"key": "volume", "name": "Volume", "type": "float", "min": 0, "max": 1, "default": 0.8}
+  ]
 }
