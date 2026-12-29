@@ -47,8 +47,8 @@
   <div>
     <h2>What it is</h2>
     <p>Two oscillators, each with two subharmonic taps that divide its pitch. Every division is built from 2s and 3s, so every tap stays in tune with the core and with the other tap.</p>
-    <p>The first oscillator is polyphonic — four voices, each with its own oscillator and divide chain, so chords ring. The second is monophonic, which keeps the low end solid.</p>
-    <p>The taps read phase times division, so they stay phase-locked to the core. That is what makes a divider chain sound like one instrument rather than three oscillators that happen to be in tune.</p>
+    <p>The first oscillator is polyphonic — four voices, each with its own oscillator and divide chain, so chords ring. The second is monophonic and follows the lowest key held, which keeps the low end solid.</p>
+    <p>Each tap runs one cycle for every N of the core's, so it sits below the note and stays phase-locked to it. That is what makes a divider chain sound like one instrument rather than three oscillators that happen to be in tune.</p>
     <p>Every pitch control is a stepped selector — waveform, octave, and the two tap divisions — so there is nothing to set by ear.</p>
   </div>
   <div>
@@ -60,7 +60,7 @@
       <tr><td class="k">1:4</td><td>two octaves</td></tr>
       <tr><td class="k">1:6</td><td>two octaves and a fifth</td></tr>
       <tr><td class="k">1:8</td><td>three octaves</td></tr>
-      <tr><td class="k">1:9</td><td>three octaves and a fifth</td></tr>
+      <tr><td class="k">1:9</td><td>three octaves and a tone</td></tr>
       <tr><td class="k">1:12</td><td>the deepest admitted</td></tr>
     </table>
     <p>Set the two selectors to different divisions — 1:3 and 1:2, say — and the tap pair becomes a chord against the core. None of them beats.</p>
@@ -77,7 +77,7 @@
   <tr><td class="k">5 Filter</td><td>Cutoff · Resonance · Mode · Env Amount · Attack · Decay · Sustain · Release</td></tr>
   <tr><td class="k">6 Tune</td><td>VCO 1 Octave · VCO 2 Octave · Pressure · Volume</td></tr>
 </table>
-<p>The filter's attack and decay start at zero, so the filter is still until you raise Env Amount and let the cutoff move with each note.</p>
+<p>Env Amount starts at Off, so the filter is still until you raise it and let the cutoff move with each note.</p>
 <table>
   <tr><th>Stepped control</th><th>Options</th></tr>
   <tr><td class="k">Wave</td><td>Pulse · Pulse 25 · Saw · Triangle · Sine</td></tr>

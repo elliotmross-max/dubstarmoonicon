@@ -4,22 +4,19 @@
  * WHAT THIS IS
  *   Two oscillators, each with two subharmonic taps. VCO 1 is polyphonic
  *   (4 voices, each with its own oscillator and divide chain). VCO 2 is
- *   monophonic. One shared resonant filter follows the mix, with a cutoff
- *   envelope that tracks the amplitude envelope's shape.
+ *   monophonic and follows the lowest key held. One shared resonant filter
+ *   follows the mix, with a cutoff envelope of the same shape.
  *
  * THE VOICE LIFETIME -- read this before touching note_off
- *   A voice is NOT killed by note_off. note_off drops the gate and starts the
- *   release; the voice stays active while the envelope falls, and is retired
- *   only when the envelope reaches IDLE. The version this replaces set
- *   active = false immediately, which silenced the oscillator before the
- *   release could be heard -- the envelope ran correctly into a voice the
- *   render loop had already skipped, so every note ended dead.
+ *   A voice is NOT killed by note_off. note_off starts its release; the voice
+ *   keeps rendering while the envelope falls, and is free only when the
+ *   envelope reaches IDLE.
  *
- * THE ENVELOPE
- *   Full ADSR, twice: the amplitude and the filter cutoff share one set of
- *   coefficients and one gate, so loudness and cutoff move on one contour.
- *   Times are chosen from a named table (see suborg_env_time_t), so the knob
- *   reads as a musical time rather than an opaque 0..1.
+ * THE ENVELOPES
+ *   Every voice has its own amplitude ADSR, so lifting one finger of a chord
+ *   releases that note and no other. VCO 2 and the filter cutoff have one
+ *   each, gated by "any key down". All share one set of times, chosen from a
+ *   named table so the knob reads as a musical time.
  *
  * EVERY PITCH CONTROL IS A NAMED STEPPED SELECTOR
  *   Octaves, divisors, filter modes, waveform and every envelope time are
@@ -42,6 +39,8 @@ extern "C" {
 
 #define SUBORG_VOICES        4
 #define SUBORG_MAX_BLOCK     128
+#define SUBORG_CYCLES        72      /* every divisor divides this evenly   */
+#define SUBORG_SINE_SIZE     1024
 
 /* ---------------------------------------------------------------------------
  * Divisors -- the tap ratios, with their interval names
@@ -164,26 +163,33 @@ typedef struct {
 } suborg_env_t;
 
 /* ---------------------------------------------------------------------------
- * Voice
- *
- * `releasing` marks a voice whose key is up but whose envelope is still
- * falling. Such a voice keeps rendering -- that is the whole point.
+ * One oscillator's settings, cached when a parameter changes
  * ------------------------------------------------------------------------ */
 
 typedef struct {
-    double  phase;
-    double  inc;
-    double  freq;
     double  oct_ratio;
+    int     div1, div2;
+    double  inv1, inv2;       /* 1 / divisor                               */
     double  scale1, scale2;
-    uint8_t div1, div2;
     double  lvl_osc, lvl_sub1, lvl_sub2;
     uint8_t wave;
-    bool    active;
-    bool    releasing;
-    int     note;
+} suborg_vco_t;
+
+/* ---------------------------------------------------------------------------
+ * Voice
+ * ------------------------------------------------------------------------ */
+
+typedef struct {
+    double   phase;           /* core accumulator, 0..1                    */
+    int      cycle;           /* core cycles so far; the dividers count it */
+    double   freq;
+    int      note;
     uint32_t age;
-    unsigned dirty;
+    bool     held;            /* the key is down                           */
+    suborg_env_t env;         /* amplitude                                 */
+    float    pressure;        /* latest aftertouch on this key             */
+    float    pressure_peak;   /* recent peak: what the release length uses */
+    float    stretch;         /* release time multiplier, set at key up    */
 } suborg_voice_t;
 
 /* ---------------------------------------------------------------------------
@@ -221,21 +227,23 @@ typedef struct {
     float   volume;
 
     /* --- aftertouch ------------------------------------------------------ */
-    float   pressure;         /* 0..1, from poly or channel aftertouch   */
+    float   pressure;         /* 0..1, last value received              */
+    double  peak_decay;       /* per block, for pressure_peak           */
 
     suborg_coeff_t coeff;
+    suborg_vco_t   vco[2];
 
     /* --- state ----------------------------------------------------------- */
-    suborg_voice_t  voice[SUBORG_VOICES];
-    int     held[8];
-    int     held_count;
+    suborg_voice_t  voice[SUBORG_VOICES];   /* VCO 1                     */
+    suborg_voice_t  low;                    /* VCO 2                     */
+    suborg_env_t    env_filt;
+    float    filt_stretch;
+    uint8_t  down[128];       /* which keys are down                     */
+    int      held_count;
     uint32_t note_age;
 
-    suborg_env_t env_amp;
-    suborg_env_t env_filt;
-
-    int     gate;
     double  svf_ic1, svf_ic2;
+    float   sine[SUBORG_SINE_SIZE + 1];
 } suborg_t;
 
 /* ---------------------------------------------------------------------------
@@ -246,7 +254,10 @@ int   suborg_build_tables(suborg_t *s, double sample_rate, double base_hz);
 void  suborg_render(suborg_t *s, float *out_l, float *out_r, int frames);
 void  suborg_note_on(suborg_t *s, int note, float vel);
 void  suborg_note_off(suborg_t *s, int note);
-void  suborg_set_pressure(suborg_t *s, float pressure);
+void  suborg_all_notes_off(suborg_t *s);   /* release every key            */
+void  suborg_all_sound_off(suborg_t *s);   /* silence at once              */
+/* note < 0: channel pressure, which applies to every key held */
+void  suborg_set_pressure(suborg_t *s, int note, float pressure);
 
 double suborg_env_step(suborg_env_t *e, const suborg_coeff_t *c);
 
