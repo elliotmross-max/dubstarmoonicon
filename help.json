@@ -28,17 +28,21 @@
         "Root page knobs:",
         "Cutoff, Resonance,",
         "VCO 1, Sub 1, Sub 2,",
-        "VCO 2, Decay, Volume.",
+        "VCO 2, Sustain, Volume.",
         "",
         "Turn Sub 1 Level up to",
-        "hear the divided tap a",
-        "fifth below the core.",
+        "hear the divided tap an",
+        "octave and a fifth",
+        "below the core.",
+        "",
+        "Press harder on a pad",
+        "for a longer release.",
         "",
         "The Filter page has the",
-        "cutoff envelope. It is 0",
-        "by default, so the filter",
-        "starts still -- raise it",
-        "and the cutoff moves with",
+        "cutoff envelope. Env",
+        "Amount starts Off:",
+        "raise it and the",
+        "cutoff moves with",
         "each note."
       ]
     },
@@ -49,14 +53,17 @@
           "title": "Osc 1 / Osc 2",
           "lines": [
             "Wave, the two Sub",
-            "Freqs, Octave, and the",
-            "three levels.",
+            "Ratios, Octave, and",
+            "the three levels.",
             "",
             "Waves: Pulse, Pulse 25,",
-            "Saw, Tri, Sine. Saw and",
-            "both pulses are band-",
-            "limited, so they stay",
-            "clean at high pitch."
+            "Saw, Triangle, Sine.",
+            "Saw and both pulses are",
+            "band-limited, so they",
+            "stay clean up high.",
+            "",
+            "VCO 2 is monophonic and",
+            "follows the lowest key."
           ]
         },
         {
@@ -65,14 +72,14 @@
             "Cutoff, Resonance,",
             "Mode, Env Amount,",
             "Attack, Decay,",
-            "VCA Attack, VCA Decay.",
+            "Sustain, Release.",
             "",
             "Modes: Lowpass,",
             "Bandpass, Highpass.",
             "",
-            "Resonance past about",
-            "0.7 rings and sharpens",
-            "the tone."
+            "Resonance rings at the",
+            "cutoff. High settings",
+            "whistle."
           ]
         },
         {
@@ -102,9 +109,9 @@
         "quiet compared with some",
         "modules. That is its gain",
         "structure, not a fault:",
-        "the levels are set so six",
-        "overlapping signals",
-        "cannot clip the filter.",
+        "the levels are set so",
+        "one key's six signals",
+        "stay clean.",
         "Raise Volume if you want",
         "more."
       ]
